@@ -15,13 +15,13 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         android:inputType="numberDecimal"
-        android:hint="Coste del servicio" />
+        android:hint="@string/coste_servicio" />
 
     <TextView
         android:id="@+id/service_question"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="¿Qué tal estuvo el servicio?"
+        android:text="@string/como_estuvo"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/cost_of_service" />
 
@@ -37,19 +37,19 @@
             android:id="@+id/option_twenty_percent"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Asombroso (20%)"/>
+            android:text="@string/asombroso"/>
 
         <RadioButton
             android:id="@+id/option_eighteen_percent"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Bueno (18%)"/>
+            android:text="@string/bueno"/>
 
         <RadioButton
             android:id="@+id/option_fifteen_percent"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Aceptable (15%)"/>
+            android:text="@string/aceptable"/>
 
     </RadioGroup>
 
@@ -57,7 +57,7 @@
         android:id="@+id/round_up_switch"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="¿Redondear propina?"
+        android:text="@string/redondeo"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="@id/tip_options"
         app:layout_constraintTop_toBottomOf="@id/tip_options"
@@ -67,7 +67,7 @@
         android:id="@+id/calculate_button"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="Calcular"
+        android:text="@string/calcular"
         app:layout_constraintTop_toBottomOf="@id/round_up_switch"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
@@ -78,6 +78,6 @@
         android:layout_height="wrap_content"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/calculate_button"
-        android:text="Cantidad de propina" />
+        tools:text="Cantidad de propina: 10€" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
