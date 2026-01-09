@@ -1,7 +1,11 @@
 package com.example.tiptime
 
 import android.annotation.SuppressLint
+import android.content.Context
 import android.os.Bundle
+import android.view.KeyEvent
+import android.view.View
+import android.view.inputmethod.InputMethodManager
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -25,12 +29,18 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
+        // Listener para el botón de calcular
         binding.calculateButton.setOnClickListener { calculateTip() }
+
+        // --- NUEVO: Objeto de escucha para ocultar el teclado al pulsar Enter ---
+        binding.costOfServiceEditText.setOnKeyListener { view, keyCode, _ ->
+            handleKeyEvent(view, keyCode)
+        }
     }
 
     @SuppressLint("StringFormatInvalid")
     fun calculateTip() {
-        val stringInTextField = binding.costOfService.text.toString()
+        val stringInTextField = binding.costOfServiceEditText.text.toString()
         val cost = stringInTextField.toDoubleOrNull()
         if (cost == null || cost == 0.0) {
             displayTip(0.0)
@@ -47,9 +57,20 @@ class MainActivity : AppCompatActivity() {
         }
         displayTip(tip)
     }
+
     private fun displayTip(tip : Double) {
         val formattedTip = NumberFormat.getCurrencyInstance().format(tip)
+        // Asegúrate de que en strings.xml tengas: <string name="cantidad">Cantidad de propina: %s</string>
         binding.tipResult.text = getString(R.string.cantidad, formattedTip)
     }
-
+    private fun handleKeyEvent(view: View, keyCode: Int): Boolean {
+        if (keyCode == KeyEvent.KEYCODE_ENTER) {
+            // Oculta el teclado físico o virtual
+            val inputMethodManager =
+                getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+            inputMethodManager.hideSoftInputFromWindow(view.windowToken, 0)
+            return true
+        }
+        return false
+    }
 }
